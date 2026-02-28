@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BluDot Services | Property Care Excellence</title>
+  <meta name="description" content="BluDot Services: Landscaping, Renovations, Pool Maintenance, Roofing & Waterproofing, Plumbing and Tree Felling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f6f8;
+      --ink: #1a2c33;
+      --muted: #5f7380;
+      --brand: #0e7f8d;
+      --brand-deep: #0b4f59;
+      --accent: #d5a863;
+      --panel: rgba(255, 255, 255, 0.78);
+      --line: rgba(9, 70, 78, 0.16);
+      --shadow-soft: 0 14px 32px rgba(20, 61, 68, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --max: 1180px;
+      --transition: 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 500px at 98% -15%, #d7eef1, transparent 60%),
+        radial-gradient(800px 420px at -10% 8%, #eaf3df, transparent 58%),
+        linear-gradient(180deg, #f4f8fa 0%, #eef4f7 100%);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(var(--max), 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #072f35;
+      color: #d8f0f3;
+      font-size: 0.86rem;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 0;
+    }
+
+    .topbar a {
+      color: #ffd89e;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(242, 246, 248, 0.76);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(11, 79, 89, 0.1);
+    }
+
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 10px 22px rgba(8, 66, 73, 0.25);
+      transition: transform var(--transition);
+    }
+
+    .brand:hover img {
+      transform: rotate(-3deg) scale(1.03);
+    }
+
+    .brand strong {
+      font-family: "Marcellus", serif;
+      font-size: 1.55rem;
+      color: var(--brand-deep);
+      line-height: 0.96;
+    }
+
+    .brand span {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-size: 0.68rem;
+      margin-top: 4px;
+    }
+
+    .links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      position: relative;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .links a:hover {
+      background: rgba(14, 127, 141, 0.12);
+      color: var(--brand-deep);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 62px 0 38px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 18px;
+    }
+
+    .glass {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(9px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-main {
+      padding: clamp(22px, 3.8vw, 42px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -85px;
+      bottom: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 127, 141, 0.3), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid rgba(14, 127, 141, 0.3);
+      background: rgba(14, 127, 141, 0.1);
+      color: var(--brand-deep);
+      border-radius: 999px;
+      padding: 7px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-family: "Marcellus", serif;
+      font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+      line-height: 0.95;
+      color: var(--brand-deep);
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      text-decoration: none;
+      display: inline-block;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), #16a0b1);
+      box-shadow: 0 10px 20px rgba(14, 127, 141, 0.34);
+    }
+
+    .btn-ghost {
+      color: var(--brand-deep);
+      border: 1px solid rgba(11, 79, 89, 0.22);
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .heart-note {
+      margin-top: 14px;
+      display: inline-block;
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 0 12px 12px 0;
+      font-weight: 700;
+      color: #284047;
+    }
+
+    .hero-side {
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .metric:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(16, 76, 84, 0.12);
+    }
+
+    .metric strong {
+      display: block;
+      font-family: "Marcellus", serif;
+      font-size: 1.7rem;
+      color: var(--brand-deep);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 30px 0;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-family: "Marcellus", serif;
+      font-size: clamp(1.8rem, 3.9vw, 2.8rem);
+      color: var(--brand-deep);
+    }
+
+    .section-head p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(16, 72, 79, 0.08);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 127, 141, 0.4);
+      box-shadow: 0 14px 22px rgba(16, 72, 79, 0.12);
+    }
+
+    .service-card h3 {
+      margin: 0 0 6px;
+      color: var(--brand-deep);
+      font-size: 1.08rem;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .project {
+      min-height: 180px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      padding: 16px;
+      background:
+        linear-gradient(160deg, rgba(14, 127, 141, 0.2), rgba(213, 168, 99, 0.26)),
+        #fcfffe;
+      display: flex;
+      align-items: flex-end;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .project:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 14px 26px rgba(16, 72, 79, 0.14);
+    }
+
+    .project h4 {
+      margin: 0 0 5px;
+      color: var(--brand-deep);
+      font-size: 1.03rem;
+    }
+
+    .project p {
+      margin: 0;
+      color: #2d4a4f;
+      font-size: 0.9rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 10px 20px rgba(16, 72, 79, 0.08);
+      padding: 20px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .panel:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px rgba(16, 72, 79, 0.12);
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-family: "Marcellus", serif;
+      color: var(--brand-deep);
+      font-size: 1.5rem;
+    }
+
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink);
+    }
+
+    .panel li {
+      margin-bottom: 7px;
+    }
+
+    .areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .area {
+      border: 1px solid rgba(14, 127, 141, 0.28);
+      background: rgba(14, 127, 141, 0.09);
+      color: var(--brand-deep);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .area:hover {
+      transform: translateY(-2px);
+      background: rgba(14, 127, 141, 0.16);
+    }
+
+    .faq {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 12px 14px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    details[open] {
+      border-color: rgba(14, 127, 141, 0.34);
+      box-shadow: 0 8px 16px rgba(16, 72, 79, 0.09);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--brand-deep);
+    }
+
+    details p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .cta {
+      margin: 30px 0 56px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #0a3f48, #0e6571);
+      color: #e4f5f7;
+      padding: clamp(22px, 4vw, 38px);
+      box-shadow: 0 20px 40px rgba(6, 44, 50, 0.32);
+    }
+
+    .cta h2 {
+      margin: 0 0 8px;
+      font-family: "Marcellus", serif;
+      font-size: clamp(1.8rem, 3.7vw, 2.8rem);
+      color: #ffffff;
+    }
+
+    .cta p {
+      margin: 0 0 14px;
+      color: #cbe8ec;
+      max-width: 68ch;
+    }
+
+    .cta .btn-ghost {
+      color: #f0fdff;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 0 78px;
+    }
+
+    .mobile-cta {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 60;
+      display: none;
+      gap: 8px;
+      background: rgba(10, 63, 72, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 8px;
+      box-shadow: 0 12px 24px rgba(7, 38, 43, 0.32);
+    }
+
+    .mobile-cta a {
+      flex: 1;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 650ms cubic-bezier(0.2, 0.65, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.65, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .links {
+        display: none;
+      }
+
+      .mobile-cta {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Elegant Solutions for Home & Business Properties</span>
+      <span>Call now: <a href="tel:+10000000000">+1 000 000 0000</a></span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="container">
+      <a href="#home" class="brand">
+        <img src="bludot logo.jpg" alt="BluDot logo">
+        <div>
+          <strong>BluDot Services</strong>
+          <span>Property Care Specialists</span>
+        </div>
+      </a>
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-wrap">
+      <article class="glass hero-main reveal">
+        <span class="eyebrow">The House of Expertise</span>
+        <h1>Landscaping, Renovations, Pool Maintenance, Roofing &amp; Waterproofing, Plumbing and Tree Felling</h1>
+        <p>One trusted team for complete property care. We combine craftsmanship, speed, and clean execution across every project we touch.</p>
+        <div class="chips">
+          <span class="chip">Fast Response</span>
+          <span class="chip">Professional Teams</span>
+          <span class="chip">High-Quality Finish</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Book a Site Visit</a>
+          <a class="btn btn-ghost" href="tel:+10000000000">Call BluDot</a>
+        </div>
+        <div class="heart-note">Our Customers is the heart of our business!!!</div>
+      </article>
+
+      <aside class="glass hero-side reveal">
+        <article class="metric">
+          <strong>6</strong>
+          <span>Specialized service divisions under one brand</span>
+        </article>
+        <article class="metric">
+          <strong>Clean</strong>
+          <span>Organized teams and respectful on-site conduct</span>
+        </article>
+        <article class="metric">
+          <strong>Reliable</strong>
+          <span>Clear scope, clear communication, clear delivery</span>
+        </article>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="services" class="reveal">
+      <div class="section-head">
+        <h2>Complete Service Portfolio</h2>
+        <p>Every service is delivered with planning, precision, and premium workmanship.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <h3>Landscaping</h3>
+          <p>Garden styling, lawn care, and outdoor upgrades that elevate curb appeal.</p>
+        </article>
+        <article class="service-card">
+          <h3>Renovations</h3>
+          <p>Smart interior and exterior upgrades with practical and elegant results.</p>
+        </article>
+        <article class="service-card">
+          <h3>Pool Maintenance</h3>
+          <p>Water care, cleaning, and maintenance checks to keep pools crystal clear.</p>
+        </article>
+        <article class="service-card">
+          <h3>Roofing &amp; Waterproofing</h3>
+          <p>Durable leak prevention and roof protection built for long-term performance.</p>
+        </article>
+        <article class="service-card">
+          <h3>Plumbing</h3>
+          <p>Repairs and installations focused on efficient, reliable water systems.</p>
+        </article>
+        <article class="service-card">
+          <h3>Tree Felling</h3>
+          <p>Safe removals with controlled execution and complete site cleanup.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <h2>Featured Project Outcomes</h2>
+        <p>Examples of the quality standard we bring to every client project.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div>
+            <h4>Landscape Renewal</h4>
+            <p>Outdoor redesign with premium finishing and simple maintenance plan.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <h4>Pool Recovery</h4>
+            <p>Deep clean, rebalancing, and pump-line checks for healthy water.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <h4>Roof Leak Solution</h4>
+            <p>Waterproofing upgrade that resolved recurring rain damage issues.</p>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <h4>Property Refresh</h4>
+            <p>Renovation and plumbing updates for a modern, durable finish.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="two-col reveal">
+      <article class="panel">
+        <h3>How We Work</h3>
+        <ul>
+          <li>1. Site visit and project assessment</li>
+          <li>2. Transparent quote with clear timeline</li>
+          <li>3. Skilled execution by service specialists</li>
+          <li>4. Final quality inspection and handover</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Service Areas</h3>
+        <p>Serving residential and commercial clients across nearby areas.</p>
+        <div class="areas">
+          <span class="area">City Center</span>
+          <span class="area">North District</span>
+          <span class="area">South District</span>
+          <span class="area">East Suburbs</span>
+          <span class="area">West Suburbs</span>
+          <span class="area">Surrounding Areas</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Can I combine multiple services in one project?</summary>
+          <p>Yes, and that is one of our strengths. We coordinate services under one team for smoother delivery.</p>
+        </details>
+        <details>
+          <summary>Do you work on both homes and business properties?</summary>
+          <p>Yes. We provide support for residential and commercial properties across all listed services.</p>
+        </details>
+        <details>
+          <summary>How quickly can a project start?</summary>
+          <p>After site assessment and final quote approval, we schedule the soonest available start date.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="cta reveal">
+      <h2>Ready to Upgrade Your Property?</h2>
+      <p>Get in touch today for landscaping, renovations, pool maintenance, roofing and waterproofing, plumbing, and tree felling.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:+10000000000">Call +1 000 000 0000</a>
+        <a class="btn btn-ghost" href="mailto:info@bludotservices.com">info@bludotservices.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year"></span> BluDot Services. Crafted with quality and care.</p>
+  </footer>
+
+  <div class="mobile-cta">
+    <a href="tel:+10000000000" class="btn btn-primary">Call Now</a>
+    <a href="#contact" class="btn btn-ghost">Contact</a>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
